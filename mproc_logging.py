@@ -51,4 +51,6 @@ if __name__ == '__main__':
         result = pool.apply_async(f, [i])
 
     # Since f() is called asynchronously, we have to block here to stop program terminating prematurely
-    log.info("Finished processing; f(100) = {:,d}".format(result.get(timeout=60)))
+    pool.close()
+    pool.join()
+    log.info("Finished processing; f(100) = {:,d}".format(result.get()))
