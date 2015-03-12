@@ -32,7 +32,8 @@ def f(x):
     time.sleep(0.1)
     return result
 
-if __name__ == '__main__':
+
+def main():
     # Initialize main logger (this is the only one that will output to stdout (or stderr))
     logging.basicConfig(level=logging.DEBUG,
                         format='%(asctime)s %(levelname)-8s %(name)s: %(message)s',
@@ -54,3 +55,6 @@ if __name__ == '__main__':
     pool.close()
     pool.join()
     log.info("Finished processing; f(100) = {:,d}".format(result.get()))
+
+if __name__ == '__main__':
+    main()
