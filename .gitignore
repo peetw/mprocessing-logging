@@ -1,0 +1,8 @@
+# Compiled files
+*.pyc
+
+# IDE
+.idea/
+
+# Program outputs
+*.log
