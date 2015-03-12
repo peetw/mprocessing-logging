@@ -2,20 +2,22 @@ import logging
 import multiprocessing
 import time
 
+
 def setup_logger(logger_name, log_file, level=logging.INFO):
     l = logging.getLogger(logger_name)
     formatter = logging.Formatter('%(asctime)s %(levelname)-8s %(name)s: %(message)s', datefmt='%Y-%m-%d %H:%M:%S')
-    fileHandler = logging.FileHandler(log_file, mode='w')
-    fileHandler.setFormatter(formatter)
-    l.addHandler(fileHandler)
+    file_handler = logging.FileHandler(log_file, mode='w')
+    file_handler.setFormatter(formatter)
+    l.addHandler(file_handler)
     l.setLevel(level)
+
 
 def f(x):
     # Get logical process ID (i.e. starting from 1, not the PID which changes every time!)
-    id = multiprocessing.current_process()._identity[0]
+    logical_pid = multiprocessing.current_process()._identity[0]
 
     # Get logger for current process ID and initialize if not currently initialized
-    logger_name = "process_{:d}".format(id)
+    logger_name = "process_{:d}".format(logical_pid)
     log = logging.getLogger(logger_name)
     if not log.handlers:
         log_file = "{}.log".format(logger_name)
